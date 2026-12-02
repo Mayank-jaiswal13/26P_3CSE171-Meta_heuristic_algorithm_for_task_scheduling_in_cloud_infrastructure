@@ -33,6 +33,8 @@ class SimulationRequest(BaseModel):
     iterations: int = Field(default=60, ge=1, le=150)
     population: int = Field(default=20, ge=4, le=40)
     seed: int = Field(default=42, ge=0, le=2_147_483_647)
+    # Step 5: optional fitness_mode; "legacy" preserves old behaviour exactly
+    fitness_mode: str = Field(default="legacy", pattern="^(legacy|minmax)$")
 
 
 @app.get("/")
@@ -48,7 +50,11 @@ def health_check() -> dict[str, str]:
 @app.post("/api/simulate")
 def simulate(request: SimulationRequest) -> dict[str, object]:
     tasks, vms = generate_workload(request.tasks, request.vms, request.seed)
-    config = SearchConfig(population_size=request.population, iterations=request.iterations)
+    config = SearchConfig(
+        population_size=request.population,
+        iterations=request.iterations,
+        fitness_mode=request.fitness_mode,
+    )
     algorithms = {
         "FCFS": fcfs(tasks, vms),
         "Round Robin": round_robin(tasks, vms),
@@ -68,6 +74,8 @@ def simulate(request: SimulationRequest) -> dict[str, object]:
             "fitness": round(metrics.fitness, 6),
             "vm_completion_times": [round(value, 4) for value in metrics.vm_completion_times],
             "assignment": assignment,
+            # Step 1: additive new key — frontend ignores unknown keys
+            "gap_pct": round(metrics.gap_pct, 4),
         })
 
     return {
@@ -78,4 +86,5 @@ def simulate(request: SimulationRequest) -> dict[str, object]:
         "results": results,
         "energy_note": "Energy is an illustrative model estimate, not measured hardware consumption.",
     }
+
 

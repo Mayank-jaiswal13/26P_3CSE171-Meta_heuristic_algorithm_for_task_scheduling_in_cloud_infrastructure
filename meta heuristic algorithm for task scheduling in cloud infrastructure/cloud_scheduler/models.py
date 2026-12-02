@@ -42,6 +42,8 @@ class ScheduleMetrics:
     energy_proxy_joules: float
     vm_completion_times: tuple[float, ...]
     fitness: float
+    # Step 1: Makespan gap metric (additive new field, default 0.0 for backward compat)
+    gap_pct: float = 0.0
 
 
 def evaluate_schedule(
@@ -56,6 +58,8 @@ def evaluate_schedule(
     joules: each VM draws max_power_w while busy and idle_power_w until the
     schedule makespan. These are illustrative model parameters, not measured
     hardware energy values.
+
+    gap_pct (Step 1): 100 * (makespan / LB - 1) where LB = sum(L_i) / sum(mu_j).
     """
     if not tasks or not vms:
         raise ValueError("At least one task and one VM are required")
@@ -88,10 +92,18 @@ def evaluate_schedule(
     weight_total = sum(weights)
     fitness = sum(w * metric for w, metric in zip(weights, normalized)) / weight_total
 
+    # Step 1: Makespan gap % above theoretical lower bound
+    total_mi = sum(t.length_mi for t in tasks)
+    total_mips = sum(vm.mips for vm in vms)
+    lb = total_mi / total_mips if total_mips > 0 else 0.0
+    gap_pct = 100.0 * (makespan / lb - 1.0) if lb > 0 else 0.0
+
     return ScheduleMetrics(
         makespan_seconds=makespan,
         load_imbalance_seconds=imbalance,
         energy_proxy_joules=energy,
         vm_completion_times=tuple(loads),
         fitness=fitness,
+        gap_pct=gap_pct,
     )
+
