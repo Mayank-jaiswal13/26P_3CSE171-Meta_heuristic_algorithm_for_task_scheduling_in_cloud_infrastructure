@@ -1,0 +1,228 @@
+{
+  "workload": {
+    "tasks": 10,
+    "vms": 3,
+    "seeds": [
+      42
+    ]
+  },
+  "repeats": 2,
+  "search": {
+    "population": 8,
+    "iterations": 20,
+    "hybrid_stagnation_interval": 10,
+    "weights": [
+      0.5,
+      0.25,
+      0.25
+    ]
+  },
+  "energy_model": "max_power while busy plus idle_power until makespan; illustrative proxy, not measured energy",
+  "pareto_front": "pareto_front.csv contains non-dominated hybrid candidates found by separate weighted-objective runs",
+  "results": {
+    "FCFS": {
+      "makespan_seconds": {
+        "count": 1,
+        "mean": 26.83,
+        "stddev": 0.0
+      },
+      "load_imbalance_seconds": {
+        "count": 1,
+        "mean": 7.112357453278755,
+        "stddev": 0.0
+      },
+      "energy_proxy_joules": {
+        "count": 1,
+        "mean": 6587.759999999999,
+        "stddev": 0.0
+      },
+      "fitness": {
+        "count": 1,
+        "mean": 0.22110043637769433,
+        "stddev": 0.0
+      }
+    },
+    "Round Robin": {
+      "makespan_seconds": {
+        "count": 1,
+        "mean": 36.854,
+        "stddev": 0.0
+      },
+      "load_imbalance_seconds": {
+        "count": 1,
+        "mean": 12.756219692350323,
+        "stddev": 0.0
+      },
+      "energy_proxy_joules": {
+        "count": 1,
+        "mean": 8182.62,
+        "stddev": 0.0
+      },
+      "fitness": {
+        "count": 1,
+        "mean": 0.3046951348319837,
+        "stddev": 0.0
+      }
+    },
+    "GA": {
+      "makespan_seconds": {
+        "count": 2,
+        "mean": 14.5895,
+        "stddev": 0.28250000000000064
+      },
+      "load_imbalance_seconds": {
+        "count": 2,
+        "mean": 0.5598145894926198,
+        "stddev": 0.09601727318162209
+      },
+      "energy_proxy_joules": {
+        "count": 2,
+        "mean": 4698.429999999999,
+        "stddev": 64.97000000000025
+      },
+      "fitness": {
+        "count": 2,
+        "mean": 0.12043335722153867,
+        "stddev": 0.0018235187393117538
+      }
+    },
+    "PSO": {
+      "makespan_seconds": {
+        "count": 2,
+        "mean": 15.297333333333334,
+        "stddev": 0.5266666666666664
+      },
+      "load_imbalance_seconds": {
+        "count": 2,
+        "mean": 1.251510329688108,
+        "stddev": 0.2537564076768296
+      },
+      "energy_proxy_joules": {
+        "count": 2,
+        "mean": 4780.126666666667,
+        "stddev": 126.07333333333372
+      },
+      "fitness": {
+        "count": 2,
+        "mean": 0.1268825292469632,
+        "stddev": 0.0032359601746585268
+      }
+    },
+    "Hybrid GA-PSO": {
+      "makespan_seconds": {
+        "count": 2,
+        "mean": 14.251999999999999,
+        "stddev": 0.14499999999999957
+      },
+      "load_imbalance_seconds": {
+        "count": 2,
+        "mean": 0.29264938970419446,
+        "stddev": 0.17698800653956392
+      },
+      "energy_proxy_joules": {
+        "count": 2,
+        "mean": 4652.11,
+        "stddev": 15.949999999999818
+      },
+      "fitness": {
+        "count": 2,
+        "mean": 0.11746875936598244,
+        "stddev": 0.0014112515880315424
+      }
+    }
+  },
+  "by_workload_seed": {
+    "42": {
+      "FCFS": {
+        "makespan_seconds": {
+          "mean": 26.83,
+          "stddev": 0.0
+        },
+        "load_imbalance_seconds": {
+          "mean": 7.112357453278755,
+          "stddev": 0.0
+        },
+        "energy_proxy_joules": {
+          "mean": 6587.759999999999,
+          "stddev": 0.0
+        },
+        "fitness": {
+          "mean": 0.22110043637769433,
+          "stddev": 0.0
+        }
+      },
+      "Round Robin": {
+        "makespan_seconds": {
+          "mean": 36.854,
+          "stddev": 0.0
+        },
+        "load_imbalance_seconds": {
+          "mean": 12.756219692350323,
+          "stddev": 0.0
+        },
+        "energy_proxy_joules": {
+          "mean": 8182.62,
+          "stddev": 0.0
+        },
+        "fitness": {
+          "mean": 0.3046951348319837,
+          "stddev": 0.0
+        }
+      },
+      "GA": {
+        "makespan_seconds": {
+          "mean": 14.5895,
+          "stddev": 0.28250000000000064
+        },
+        "load_imbalance_seconds": {
+          "mean": 0.5598145894926198,
+          "stddev": 0.09601727318162209
+        },
+        "energy_proxy_joules": {
+          "mean": 4698.429999999999,
+          "stddev": 64.97000000000025
+        },
+        "fitness": {
+          "mean": 0.12043335722153867,
+          "stddev": 0.0018235187393117538
+        }
+      },
+      "PSO": {
+        "makespan_seconds": {
+          "mean": 15.297333333333334,
+          "stddev": 0.5266666666666664
+        },
+        "load_imbalance_seconds": {
+          "mean": 1.251510329688108,
+          "stddev": 0.2537564076768296
+        },
+        "energy_proxy_joules": {
+          "mean": 4780.126666666667,
+          "stddev": 126.07333333333372
+        },
+        "fitness": {
+          "mean": 0.1268825292469632,
+          "stddev": 0.0032359601746585268
+        }
+      },
+      "Hybrid GA-PSO": {
+        "makespan_seconds": {
+          "mean": 14.251999999999999,
+          "stddev": 0.14499999999999957
+        },
+        "load_imbalance_seconds": {
+          "mean": 0.29264938970419446,
+          "stddev": 0.17698800653956392
+        },
+        "energy_proxy_joules": {
+          "mean": 4652.11,
+          "stddev": 15.949999999999818
+        },
+        "fitness": {
+          "mean": 0.11746875936598244,
+          "stddev": 0.0014112515880315424
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+workload_seed,front_index,makespan_seconds,load_imbalance_seconds,energy_proxy_joules,fitness,assignment
+42,1,14.107,0.11566138316463055,4636.16,0.1160575077779509,1 0 0 1 2 2 1 2 2 2

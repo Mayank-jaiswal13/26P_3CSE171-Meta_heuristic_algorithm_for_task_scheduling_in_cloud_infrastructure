@@ -33,6 +33,10 @@ def main() -> None:
         "--weights", type=float, nargs=3, default=(0.5, 0.25, 0.25), metavar=("MAKESPAN", "BALANCE", "ENERGY"),
         help="Relative fitness weights; defaults to 0.50 0.25 0.25",
     )
+    parser.add_argument(
+        "--fitness-mode", type=str, default="legacy", choices=["legacy", "minmax"],
+        help="Fitness calculation mode: 'legacy' (default) or 'minmax'",
+    )
     parser.add_argument("--output", type=Path, default=Path("results"))
     args = parser.parse_args()
     if args.repeats < 1:
@@ -43,6 +47,7 @@ def main() -> None:
         iterations=args.iterations,
         hybrid_interval=args.hybrid_interval,
         weights=tuple(args.weights),
+        fitness_mode=args.fitness_mode,
     )
     workload_seeds = list(dict.fromkeys(args.workload_seeds or [args.seed]))
     algorithm_names = ("FCFS", "Round Robin", "GA", "PSO", "Hybrid GA-PSO")
@@ -75,6 +80,7 @@ def main() -> None:
                     "load_imbalance_seconds": metrics.load_imbalance_seconds,
                     "energy_proxy_joules": metrics.energy_proxy_joules,
                     "fitness": metrics.fitness,
+                    "gap_pct": metrics.gap_pct,
                     "assignment": " ".join(map(str, assignment)),
                 })
 
@@ -90,6 +96,7 @@ def main() -> None:
                 "load_imbalance_seconds": metrics.load_imbalance_seconds,
                 "energy_proxy_joules": metrics.energy_proxy_joules,
                 "fitness": metrics.fitness,
+                "gap_pct": metrics.gap_pct,
                 "assignment": " ".join(map(str, assignment)),
             })
 
@@ -105,7 +112,7 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(pareto_rows)
 
-    metrics_names = ("makespan_seconds", "load_imbalance_seconds", "energy_proxy_joules", "fitness")
+    metrics_names = ("makespan_seconds", "load_imbalance_seconds", "energy_proxy_joules", "fitness", "gap_pct")
     summary: dict[str, dict[str, dict[str, float | int]]] = {}
     for algorithm in algorithm_names:
         rows = [row for row in detail_rows if row["algorithm"] == algorithm]
